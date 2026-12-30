@@ -57,7 +57,7 @@ Accepted before or after the command name:
 - `-json` print the raw API JSON instead of the text view
 - `-env-file <path>` env file to use
 
-Write commands (`create`, `update`, `attach`, `attachment-delete`, `comment`, `comment-update`, `comment-delete`, `transition`, `assign`) also take `-dry-run`: print method, path and JSON body (if any), send nothing. `transition -to <name>` still does a read-only GET of the issue's transitions to resolve the name (numeric ids need no network).
+Write commands (`create`, `update`, `attach`, `attachment-delete`, `comment`, `comment-update`, `comment-delete`, `worklog`, `worklog-delete`, `transition`, `assign`) also take `-dry-run`: print method, path and JSON body (if any), send nothing. `transition -to <name>` still does a read-only GET of the issue's transitions to resolve the name (numeric ids need no network).
 
 Flags are single-dash Go flags (`-json`, also accepted as `--json`). An issue key may come before or after the flags and is case-insensitive.
 
@@ -82,6 +82,9 @@ jira-tools attachment-delete 10001 -dry-run                           # DELETE o
 jira-tools comment PROJ-123 -body "Looking into it"
 jira-tools comment-update PROJ-123 -id 10100 -body 'New text'         # PUT: replace the whole text of one comment
 jira-tools comment-delete PROJ-123 -id 10100                          # DELETE one comment by id
+jira-tools worklogs PROJ-123                                          # id, time spent, start, author, comment
+jira-tools worklog PROJ-123 -time "1h 30m" -comment "Code review"     # log time; optional -started "2026-12-30 15:05" (local time)
+jira-tools worklog-delete PROJ-123 -id 10200                          # DELETE one worklog by id
 jira-tools transitions PROJ-123                                       # id, name, target status
 jira-tools transition PROJ-123 -to "In progress"                      # transition name, target status name or id
 jira-tools assign PROJ-123 -user jdoe
@@ -143,7 +146,7 @@ Other agents that read the open `SKILL.md` format: copy or symlink the `skills/j
 
 ## Out of scope
 
-Deleting anything other than single attachments, worklogs, creating/editing sprints, moving issues between sprints, velocity/reports, bulk operations, editing arbitrary fields, TUI.
+Deleting anything other than single attachments, comments and worklogs, editing worklogs, creating/editing sprints, moving issues between sprints, velocity/reports, bulk operations, editing arbitrary fields, TUI.
 
 ## License
 
