@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"regexp"
+	"strings"
 
 	"github.com/sajjad-fatehi/jira-tools/internal/jira"
 )
@@ -324,6 +325,23 @@ func (instance *app) runAttachmentDelete(args []string) error {
 	}
 	fmt.Fprintf(instance.stdout, "Deleted attachment %s (%s, %d bytes)\n", id, attachment.Filename, attachment.Size)
 	return nil
+}
+
+func (instance *app) runUpdate(args []string) error {
+	flagSet, settings := instance.commandFlags("update <KEY> [-summary <text>] [-description <text>]", true)
+	summary := flagSet.String("summary", "", "new summary")
+	description := flagSet.String("description", "", "new description, replaces the whole text")
+	key, err := parseWithKey(flagSet, args)
+	if err != nil {
+		return err
+	}
+	if strings.TrimSpace(*summary) == "" && strings.TrimSpace(*description) == "" {
+		fmt.Fprint(flagSet.Output(), "pass -summary, -description or both\n\n")
+		flagSet.Usage()
+		return errUsageReported
+	}
+	params := jira.UpdateParams{Summary: *summary, Description: *description}
+	return instance.finishWrite(settings, jira.UpdateRequest(key, params), "Updated "+key)
 }
 
 func (instance *app) runComment(args []string) error {

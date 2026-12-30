@@ -45,6 +45,7 @@ func commands() []command {
 		{"issue", "Show one issue", "issue <KEY>", (*app).runIssue},
 		{"issuetypes", "List issue types of a project (marks subtask types)", "issuetypes -project <KEY>", (*app).runIssueTypes},
 		{"create", "Create an issue or, with -parent, a subtask", "create -project <KEY> -type <name> -summary <text> [-description <text>] [-assignee <username>] [-parent <KEY>]", (*app).runCreate},
+		{"update", "Replace the summary or description of an issue", "update <KEY> [-summary <text>] [-description <text>]", (*app).runUpdate},
 		{"attach", "Upload files as attachments", "attach <KEY> -file <path> [-file <path>...]", (*app).runAttach},
 		{"attachments", "List an issue's attachments", "attachments <KEY>", (*app).runAttachments},
 		{"attachment-download", "Save one attachment to a new file", "attachment-download <ID> -out <path>", (*app).runAttachmentDownload},

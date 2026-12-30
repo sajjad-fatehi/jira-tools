@@ -57,7 +57,7 @@ Accepted before or after the command name:
 - `-json` print the raw API JSON instead of the text view
 - `-env-file <path>` env file to use
 
-Write commands (`create`, `attach`, `attachment-delete`, `comment`, `comment-update`, `comment-delete`, `transition`, `assign`) also take `-dry-run`: print method, path and JSON body (if any), send nothing. `transition -to <name>` still does a read-only GET of the issue's transitions to resolve the name (numeric ids need no network).
+Write commands (`create`, `update`, `attach`, `attachment-delete`, `comment`, `comment-update`, `comment-delete`, `transition`, `assign`) also take `-dry-run`: print method, path and JSON body (if any), send nothing. `transition -to <name>` still does a read-only GET of the issue's transitions to resolve the name (numeric ids need no network).
 
 Flags are single-dash Go flags (`-json`, also accepted as `--json`). An issue key may come before or after the flags and is case-insensitive.
 
@@ -85,6 +85,7 @@ jira-tools comment-delete PROJ-123 -id 10100                          # DELETE o
 jira-tools transitions PROJ-123                                       # id, name, target status
 jira-tools transition PROJ-123 -to "In progress"                      # transition name, target status name or id
 jira-tools assign PROJ-123 -user jdoe
+jira-tools update PROJ-123 -summary "New title"                       # PUT: replace -summary, -description or both
 jira-tools version
 jira-tools <command> --help
 ```

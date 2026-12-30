@@ -109,6 +109,23 @@ func CreateRequest(params CreateParams) Request {
 	return Request{Method: "POST", Path: apiPrefix + "/issue", Body: map[string]any{"fields": fields}}
 }
 
+type UpdateParams struct {
+	Summary     string
+	Description string
+}
+
+// UpdateRequest changes only the non-empty fields.
+func UpdateRequest(key string, params UpdateParams) Request {
+	fields := map[string]string{}
+	if params.Summary != "" {
+		fields["summary"] = params.Summary
+	}
+	if params.Description != "" {
+		fields["description"] = params.Description
+	}
+	return Request{Method: "PUT", Path: issuePath(key), Body: map[string]any{"fields": fields}}
+}
+
 func AttachRequest(key string, files []string) Request {
 	return Request{Method: "POST", Path: issuePath(key) + "/attachments", Files: files}
 }

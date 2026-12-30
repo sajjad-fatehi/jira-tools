@@ -103,6 +103,8 @@ func TestWriteCommandBodies(t *testing.T) {
 		{"comment", []string{"comment", "proj-5", "-body", "hello"}, "POST", "/rest/api/2/issue/PROJ-5/comment", `{"body":"hello"}`},
 		{"transition by name", []string{"transition", "PROJ-5", "-to", "done"}, "POST", "/rest/api/2/issue/PROJ-5/transitions", `{"transition":{"id":"31"}}`},
 		{"transition by id", []string{"transition", "PROJ-5", "-to", "41"}, "POST", "/rest/api/2/issue/PROJ-5/transitions", `{"transition":{"id":"41"}}`},
+		{"update", []string{"update", "PROJ-5", "-summary", "Hi", "-description", "D"}, "PUT", "/rest/api/2/issue/PROJ-5", `{"fields":{"summary":"Hi","description":"D"}}`},
+		{"update summary only", []string{"update", "PROJ-5", "-summary", "Hi"}, "PUT", "/rest/api/2/issue/PROJ-5", `{"fields":{"summary":"Hi"}}`},
 		{"assign", []string{"assign", "PROJ-5", "-user", "jdoe"}, "PUT", "/rest/api/2/issue/PROJ-5/assignee", `{"name":"jdoe"}`},
 	}
 	for _, test := range tests {
@@ -134,6 +136,7 @@ func TestDryRunSendsNothing(t *testing.T) {
 		{"comment", "PROJ-5", "-body", "hello", "-dry-run"},
 		{"transition", "PROJ-5", "-to", "31", "-dry-run"},
 		{"assign", "PROJ-5", "-user", "jdoe", "-dry-run"},
+		{"update", "PROJ-5", "-summary", "Hi", "-dry-run"},
 	}
 	for _, args := range cases {
 		stdout, stderr, code := run(t, args...)
@@ -307,5 +310,15 @@ func TestIssueTypesListing(t *testing.T) {
 	}
 	if _, _, code := run(t, "issuetypes"); code == 0 {
 		t.Fatal("missing -project should fail")
+	}
+}
+
+func TestUpdateRequiresAField(t *testing.T) {
+	fake := serveRoutes(t, map[string]string{})
+	if _, _, code := run(t, "update", "PROJ-5"); code != 2 {
+		t.Fatalf("exit %d, want 2", code)
+	}
+	if fake.count() != 0 {
+		t.Fatal("update without fields reached the API")
 	}
 }
